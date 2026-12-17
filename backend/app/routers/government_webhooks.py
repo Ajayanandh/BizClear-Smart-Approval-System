@@ -1,7 +1,7 @@
 """
 Authoritative Government Webhook Receiver Router.
 Receives and validates push status notifications from official department gateways
-(e.g., NSWS, Guidance TN, GSTN, TNPCB, DISH).
+(e.g., TNSWS, Guidance TN, GSTN, TNPCB, DISH).
 Enforces signature verification, prevents replay attacks, logs immutable history,
 and dispatches real enterprise notifications.
 """

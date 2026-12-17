@@ -29,7 +29,7 @@ class Approval(Base):
     timeline = Column(String, nullable=True)
     application_url = Column(String, nullable=True)
     source_url = Column(String, nullable=True)
-    source_type = Column(String, nullable=False, default="Official Government Source")  # NSWS, TN Single Window, TNPCB, DISH, etc.
+    source_type = Column(String, nullable=False, default="Official Government Source")  # TNSWS, TN Single Window, TNPCB, DISH, etc.
     dependencies = Column(Text, nullable=True)  # JSON serialized list of prerequisite approval names
 
     # Backwards compatibility legacy fields

@@ -84,7 +84,7 @@ export function ApprovalsPage() {
   const analysisSteps = [
     'Analyzing enterprise business profile & sector...',
     'Evaluating State & District jurisdiction regulations...',
-    'Checking Central NSWS & statutory Acts (Factories, EPFO, ESIC)...',
+    'Checking TNSWS Single Window & statutory Acts (Factories, EPFO, ESIC)...',
     'Assessing TNPCB Environmental & Pollution category schedule...',
     'Scanning Labour, Safety, and DISH regulatory thresholds...',
     'Evaluating Fire, Electrical CEIG, and Boiler requirements...',
@@ -666,7 +666,7 @@ export function ApprovalsPage() {
                     Analyzing Regulatory Requirements...
                   </h3>
                   <p className="text-xs text-[#66757A]">
-                    Evaluating statutory Acts, NSWS Central portals, and Tamil Nadu State regulations.
+                    Evaluating statutory Acts, TNSWS Single Window portals, and Tamil Nadu State regulations.
                   </p>
                 </div>
               </div>

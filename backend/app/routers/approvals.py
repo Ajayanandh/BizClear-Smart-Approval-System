@@ -98,8 +98,8 @@ def serialize_requirement(req: ApprovalRequirement) -> Dict[str, Any]:
         "validity": req.validity or "1 - 5 Years",
         "timeline": req.timeline or "15 - 30 working days",
         "application_url": req.application_url or "https://tnswp.com/",
-        "source_url": req.source_url or "https://www.nsws.gov.in/portal/approvals",
-        "source_type": req.source_type or "National Single Window System (NSWS)",
+        "source_url": req.source_url or "https://tnswp.com/",
+        "source_type": req.source_type or "Tamil Nadu Single Window System (TNSWS)",
         "regulatory_evidence": ev,
         "dependencies": deps,
         "condition_trigger": req.condition_trigger or "Regulatory criteria match",
@@ -146,11 +146,11 @@ def get_approval_sources():
     """Returns metadata on all indexed authoritative regulatory sources."""
     sources = [
         {
-            "name": "National Single Window System (NSWS)",
-            "authority": "Department for Promotion of Industry and Internal Trade (DPIIT), GoI",
-            "jurisdiction": "Central",
-            "url": "https://www.nsws.gov.in/",
-            "type": "Central Single Window Portal",
+            "name": "Tamil Nadu Single Window System (TNSWS)",
+            "authority": "Department for Promotion of Industry and Internal Trade (DPIIT) & Guidance TN",
+            "jurisdiction": "Central & State",
+            "url": "https://tnswp.com/",
+            "type": "Single Window Clearance Portal",
             "approvals_covered": ["MCA Company / LLP Registration", "Udyam MSME", "GST", "EPFO", "ESIC", "DGFT IEC", "PESO", "FSSAI"],
             "last_verified": "2026-03-01",
             "status": "Active & Synchronized"

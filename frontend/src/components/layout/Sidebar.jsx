@@ -7,13 +7,17 @@ import {
   ListChecks,
   CheckCircle2,
   FolderOpen,
-  Bot,
+  Brain,
   Search,
   Bell,
   Settings,
   ShieldAlert,
   X,
   Sparkles,
+  FileText,
+  AlertTriangle,
+  Play,
+  GitBranch,
 } from 'lucide-react';
 import { clsx } from 'clsx';
 
@@ -53,9 +57,9 @@ export function Sidebar({ mobileOpen = false, onCloseMobile }) {
     },
     {
       to: '/ai-assistant',
-      label: 'Ai Compliance Chat',
-      icon: Bot,
-      badge: 'Gemini',
+      label: 'Compliance Copilot',
+      icon: Brain,
+      badge: 'Full Context',
       badgeDark: true,
     },
     {
@@ -155,17 +159,64 @@ export function Sidebar({ mobileOpen = false, onCloseMobile }) {
               </NavLink>
             );
           })}
+
+          {/* Intelligence Suite */}
+          <div className="pt-3">
+            <p className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-[#8A9B99]">
+              INTELLIGENCE SUITE
+            </p>
+            {[
+              { to: '/regulatory-changes', label: 'Regulatory Changes', icon: FileText, badge: 'NEW', badgeDark: true },
+              { to: '/risk-radar', label: 'Risk Radar', icon: AlertTriangle, badge: null },
+              { to: '/simulator', label: 'Change Simulator', icon: Play, badge: null },
+              { to: '/dependency-graph', label: 'Dependency Graph', icon: GitBranch, badge: null },
+            ].map((item) => {
+              const Icon = item.icon;
+              return (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  onClick={onCloseMobile}
+                  className={({ isActive }) =>
+                    clsx(
+                      'flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold transition-colors duration-150',
+                      isActive
+                        ? 'bg-[#0A4D46] text-white shadow-xs'
+                        : 'text-[#334144] hover:bg-[#EAEFE8] hover:text-[#0A4D46]'
+                    )
+                  }
+                >
+                  {({ isActive }) => (
+                    <>
+                      <div className="flex items-center gap-2.5">
+                        <Icon className={clsx('w-4 h-4 shrink-0', isActive ? 'text-white' : 'text-[#66757A]')} />
+                        <span>{item.label}</span>
+                      </div>
+                      {item.badge && (
+                        <span className={clsx(
+                          'px-2 py-0.5 rounded-full text-[10px] font-bold tracking-tight',
+                          isActive ? 'bg-white/20 text-white' : item.badgeDark ? 'bg-[#0A4D46] text-white' : 'bg-[#E2ECE8] text-[#0A4D46]'
+                        )}>
+                          {item.badge}
+                        </span>
+                      )}
+                    </>
+                  )}
+                </NavLink>
+              );
+            })}
+          </div>
         </div>
       </div>
 
-      {/* Engine Status Card matching reference image bottom left */}
+      {/* Engine Status */}
       <div className="p-3 m-3 rounded-xl bg-white border border-[#E5EAE8] space-y-1 shadow-2xs">
-        <div className="flex items-center gap-1.5 text-[#0A4D46]">
+        <div className="flex items-center gap-1.5">
           <Sparkles className="w-3.5 h-3.5 shrink-0 text-[#006B68]" />
-          <span className="text-xs font-bold text-[#0A4D46]">Byte Forge Engine</span>
+          <span className="text-xs font-bold text-[#0A4D46]">BizClear v3.0</span>
         </div>
         <p className="text-[10px] text-[#66757A] leading-relaxed">
-          Statutory discovery powered by Google Gemini and Regulatory RAG index.
+          Regulatory Intelligence · Risk Radar · Change Simulation · Dependency Graph · AI Copilot
         </p>
       </div>
     </div>

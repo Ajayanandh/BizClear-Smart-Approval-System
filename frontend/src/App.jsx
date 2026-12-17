@@ -26,6 +26,10 @@ import { OfficerPortalPage } from './pages/officer/OfficerPortalPage';
 import { ProfilePage } from './pages/profile/ProfilePage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { CompliancePage } from './pages/compliance/CompliancePage';
+import { RegulatoryChangePage } from './pages/regulatory/RegulatoryChangePage';
+import { RiskRadarPage } from './pages/risk/RiskRadarPage';
+import { SimulatorPage } from './pages/simulator/SimulatorPage';
+import { DependencyGraphPage } from './pages/dependency/DependencyGraphPage';
 
 import { USER_ROLES } from './utils/constants';
 
@@ -63,6 +67,12 @@ function App() {
                   <Route path="/compliance" element={<CompliancePage />} />
                   <Route path="/ai-assistant" element={<AiAssistantPage />} />
                   <Route path="/search" element={<SearchPage />} />
+
+                  {/* Intelligence Suite Routes */}
+                  <Route path="/regulatory-changes" element={<RegulatoryChangePage />} />
+                  <Route path="/risk-radar" element={<RiskRadarPage />} />
+                  <Route path="/simulator" element={<SimulatorPage />} />
+                  <Route path="/dependency-graph" element={<DependencyGraphPage />} />
 
                   {/* Officer / Admin Exclusive Routes */}
                   <Route

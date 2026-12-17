@@ -9,4 +9,6 @@ from app.models.inspection import Inspection
 from app.models.notification import Notification
 from app.models.compliance_due import ComplianceDue
 from app.models.audit_log import AuditLog
+from app.models.regulatory_change import RegulatoryChange
+from app.models.risk_item import RiskItem
 
